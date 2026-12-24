@@ -1,0 +1,14 @@
+/build/
+*.exe
+*.o
+~$*.xlsx
+.vscode/
+.idea/
+.DS_Store
+
+*.d
+/lab3
+/benchmark
+/test_stack
+/test_sort
+/result.txt
