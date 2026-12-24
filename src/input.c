@@ -69,3 +69,19 @@ int read_row(FILE *file, Stack *stack)
     move_all(&temp, stack);
     return OK_ROW;
 }
+
+int print_row(FILE *file, Stack *stack)
+{
+    Stack temp = {0};
+    while (stack->size > 0) {
+        Node *node = pop(stack);
+        push(&temp, node);
+        fprintf(file, "%d", value(node));
+        if (stack->size > 0) {
+            fputc(' ', file);
+        }
+    }
+    fputc('\n', file);
+    move_all(&temp, stack);
+    return !ferror(file);
+}
