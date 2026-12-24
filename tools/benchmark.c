@@ -4,6 +4,7 @@
 
 #include "input.h"
 #include "sort.h"
+#include "sizes.h"
 #include <stdlib.h>
 #ifdef _WIN32
 #include <windows.h>
@@ -86,10 +87,6 @@ static int measure(int size, int run)
 
 int main(void)
 {
-    int sizes[] = {500, 1000, 2000, 3000, 5000, 7500, 10000,
-                   15000, 20000, 25000, 30000, 40000, 50000};
-    int count = sizeof(sizes) / sizeof(sizes[0]);
-
     puts("n,run,insertion_ms,merge_ms");
     for (int i = 0; i < count; i++) {
         for (int run = 1; run <= 3; run++) {
