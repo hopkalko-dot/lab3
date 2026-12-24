@@ -90,6 +90,8 @@ int main(void)
     puts("n,run,insertion_ms,merge_ms");
     for (int i = 0; i < count; i++) {
         for (int run = 1; run <= 3; run++) {
+            fprintf(stderr, "n = %d, run = %d/3\n", sizes[i], run);
+            
             if (!measure(sizes[i], run)) {
                 fprintf(stderr, "Error: %d\n", sizes[i]);
                 return 1;
