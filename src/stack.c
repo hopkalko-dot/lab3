@@ -41,3 +41,17 @@ Node *pop(Stack *stack)
     stack->size--;
     return node;
 }
+
+void clear(Stack *stack)
+{
+    while (stack->size > 0) {
+        free(pop(stack));
+    }
+}
+
+void move_all(Stack *from, Stack *to)
+{
+    while (from->size > 0) {
+        push(to, pop(from));
+    }
+}
