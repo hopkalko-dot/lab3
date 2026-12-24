@@ -8,7 +8,7 @@ int main(void)
         int size = sizes[i];
         char name[64];
         snprintf(name, sizeof(name), "data/input_%d.txt", size);
-        FILE *file = fopen(name, "w");
+        FILE *file = fopen(name, "wb");
         if (file == NULL) {
             perror(name);
             return 1;
