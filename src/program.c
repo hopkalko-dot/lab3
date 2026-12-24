@@ -57,3 +57,64 @@ static int sort_and_save(Stack *stack)
     puts("Результат записан в result.txt");
     return 1;
 }
+
+static int repeat(void)
+{
+    while (1) {
+        printf("Повторить? 1 - да, 0 - нет: ");
+        fflush(stdout);
+        Stack answer = {0};
+        int status = read_row(stdin, &answer);
+        if (status == END || status == ERROR_ROW) {
+            return 0;
+        }
+
+        int choice = -1;
+        if (answer.size == 1) {
+            choice = value(answer.top);
+        }
+        clear(&answer);
+        if (choice == 0 || choice == 1) {
+            return choice;
+        }
+        puts("Введите 1 или 0.");
+    }
+}
+
+int run(int argc, char **argv)
+{
+    if (argc == 3 && strcmp(argv[1], "--file") == 0) {
+        return show_file(argv[2]);
+    }
+    if (argc != 1) {
+        printf("Запуск: %s [--file имя_файла]\n", argv[0]);
+        return 1;
+    }
+
+    while (1) {
+        Stack numbers = {0};
+        printf("Введите целые числа через пробел: ");
+        fflush(stdout);
+        int status = read_row(stdin, &numbers);
+        if (status == END) {
+            return 0;
+        }
+        if (status == ERROR_ROW) {
+            puts("Ошибка чтения или недостаточно памяти.");
+            return 1;
+        }
+        if (status == BAD_ROW) {
+            puts("Неверный ввод. Попробуйте ещё раз.");
+            continue;
+        }
+
+        int saved = sort_and_save(&numbers);
+        clear(&numbers);
+        if (!saved) {
+            return 1;
+        }
+        if (!repeat()) {
+            return 0;
+        }
+    }
+}
