@@ -25,7 +25,7 @@ data: generate$(EXT)
 	$(RUN)generate$(EXT)
 
 bench: benchmark$(EXT)
-	$(RUN)benchmark$(EXT) > results/times.csv
+	$(RUN)benchmark$(EXT) > results/times-local.csv
 
 test_stack$(EXT): tests/test_stack.o src/stack.o
 	$(CC) $(LDFLAGS) $^ -o $@
