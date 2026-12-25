@@ -9,12 +9,16 @@ else
 RUN = ./
 endif
 
-.PHONY: all data bench test clean
+.PHONY: all data bench test clean run
 all: lab3$(EXT)
+
 
 lab3$(EXT): src/main.o src/program.o $(CORE)
 	$(CC) $(LDFLAGS) $^ -o $@
 
+run: lab3$(EXT)
+	$(RUN)lab3$(EXT)
+	
 benchmark$(EXT): tools/benchmark.o $(CORE)
 	$(CC) $(LDFLAGS) $^ -o $@
 
